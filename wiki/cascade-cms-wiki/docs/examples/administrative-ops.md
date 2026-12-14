@@ -1,62 +1,47 @@
 # Administrative Operations: Messages & Preferences
 
-These administrative operations manage the signed-in user's inbox and personal preferences rather than CMS assets. They follow the exact same session, operations, and submission flow as demonstrated in [Main Patterns](main-patterns.md).
+These operations manage the signed-in user's inbox and preferences rather than CMS assets, and follow the same session → operations → submit flow as [Main Patterns](main-patterns.md).
 
 ---
 
 ## Messages: list, mark, delete
 
 ```python
-from cascade_cms.wrapper import Cascade
-
-environment_variables = {
-    "API_KEY": "...",
-    "CASCADE_URL": "...",
-    "SERVER": "prod",
-}
+from cascade_cms import Cascade
 
 with Cascade(environment_variables) as cascade:
     cascade.operations.listMessages()
-    list_results = cascade.submit_requests()
-    
-    inbox_messages = list_results.success[0].elements
+    results = cascade.submit_requests()
+    messages = results.success[0].elements
 
-with Cascade(environment_variables) as cascade:
-    cascade.operations.markMessage(inbox_messages[0])
-    cascade.operations.deleteMessage(inbox_messages[1])
+    # Mark the first message and delete the second in a subsequent batch
+    cascade.operations.markMessage(messages[0])
+    cascade.operations.deleteMessage(messages[1])
     cascade.submit_requests()
 ```
 
-The `markMessage` and `deleteMessage` steps take a `Message` instance as input and return `CascadeSuccess` responses indicating the operation succeeded.
+The `markMessage` and `deleteMessage` steps take a `Message` object as input and return `CascadeSuccess` upon completion.
 
 ---
 
 ## Preferences: read, edit
 
 ```python
+from cascade_cms import Cascade
 from cascade_cms.cmstypes import preference
-from cascade_cms.wrapper import Cascade
-
-environment_variables = {
-    "API_KEY": "...",
-    "CASCADE_URL": "...",
-    "SERVER": "prod",
-}
 
 with Cascade(environment_variables) as cascade:
     cascade.operations.readPreferences()
     results = cascade.submit_requests()
 
-with Cascade(environment_variables) as cascade:
-    pref = preference(name="some-preference", value="new-value")
-    cascade.operations.editPreference(pref)
+    cascade.operations.editPreference(preference(name="my-preference", value="new-value"))
     cascade.submit_requests()
 ```
 
-The read preferences operation returns a container payload holding the user preferences. Preferences are updated individually through the `editPreference` operation using the `preference` payload type.
+Reading preferences returns a `SimplePayload` container, and preferences are updated individually via the `editPreference` operation taking a `preference` payload.
 
 ---
 
 See [Main Patterns](main-patterns.md) for reading, editing, publishing and searching assets.
 
-<!-- synthesized-for: 3.10.1 -->
+<!-- synthesized-for: 3.10.2 -->
