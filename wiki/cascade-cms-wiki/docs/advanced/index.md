@@ -1,6 +1,6 @@
 # Advanced
 
-Welcome to the power-user guide for the library. This section covers diagnosing runs with debug logging and keeping CPU-heavy callbacks off the event loop. Explore the topics below to optimize and troubleshoot your application.
+Welcome to the power user guides. This section covers diagnosing runs with debug logging and keeping CPU-heavy callbacks off the event loop.
 
 ---
 
@@ -11,4 +11,4 @@ Welcome to the power-user guide for the library. This section covers diagnosing 
 | [Logging & Debugging](logging.md) | Normal and debug output, enabling and configuring debug mode, and reading log files |
 | [CPU-Intensive Tasks](cpu-intensive.md) | Running heavy callbacks in worker processes, pickling rules, and trade-offs against threads |
 
-<!-- synthesized-for: 3.10.1 -->
+<!-- synthesized-for: 3.10.2 -->
