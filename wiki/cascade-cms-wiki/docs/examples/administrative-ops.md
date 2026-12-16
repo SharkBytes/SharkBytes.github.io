@@ -1,6 +1,6 @@
 # Administrative Operations: Messages & Preferences
 
-These administrative operations manage the signed-in user's inbox and personal preferences rather than CMS assets. They follow the exact same session, operations, and submission flow as demonstrated in [Main Patterns](main-patterns.md).
+These operations manage the signed-in user's inbox and preferences rather than CMS assets, and follow the same session → operations → submit flow as [Main Patterns](main-patterns.md).
 
 ---
 
@@ -17,17 +17,16 @@ environment_variables = {
 
 with Cascade(environment_variables) as cascade:
     cascade.operations.listMessages()
-    list_results = cascade.submit_requests()
-    
-    inbox_messages = list_results.success[0].elements
+    results = cascade.submit_requests()
+    message = results.success[0].elements[0]
 
 with Cascade(environment_variables) as cascade:
-    cascade.operations.markMessage(inbox_messages[0])
-    cascade.operations.deleteMessage(inbox_messages[1])
-    cascade.submit_requests()
+    cascade.operations.markMessage(message)
+    cascade.operations.deleteMessage(message)
+    results = cascade.submit_requests()
 ```
 
-The `markMessage` and `deleteMessage` steps take a `Message` instance as input and return `CascadeSuccess` responses indicating the operation succeeded.
+The `markMessage` and `deleteMessage` operations take a `Message` object as input and return a `CascadeSuccess` response on success.
 
 ---
 
@@ -45,18 +44,14 @@ environment_variables = {
 
 with Cascade(environment_variables) as cascade:
     cascade.operations.readPreferences()
+    cascade.operations.editPreference(preference(name="example_pref", value="new_value"))
     results = cascade.submit_requests()
-
-with Cascade(environment_variables) as cascade:
-    pref = preference(name="some-preference", value="new-value")
-    cascade.operations.editPreference(pref)
-    cascade.submit_requests()
 ```
 
-The read preferences operation returns a container payload holding the user preferences. Preferences are updated individually through the `editPreference` operation using the `preference` payload type.
+The read operation returns a `SimplePayload` container holding the preferences, and preferences are updated individually via `editPreference` using a single `preference` payload instance per call.
 
 ---
 
 See [Main Patterns](main-patterns.md) for reading, editing, publishing and searching assets.
 
-<!-- synthesized-for: 3.10.1 -->
+<!-- synthesized-for: 3.10.2 -->
