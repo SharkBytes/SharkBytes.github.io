@@ -1,46 +1,42 @@
 # Logging & Debugging
 
-Cascade CMS REST provides two distinct output modes: a normal mode that records lifecycle markers and chain outcomes, and a debug mode that captures detailed requests, responses, and network payloads. The active mode is determined by the `debug` configuration dictionary passed when instantiating a `Cascade` session. Both modes write output to a structured log file in the configured logging directory.
+The `cascade_cms` library provides normal and debug logging modes, determined by the presence and contents of the `debug` configuration dictionary passed when starting a session. Both modes write a complete audit trail to a logfile, with normal mode focusing on operation lifecycles and results, and debug mode capturing additional request/response detail.
 
 ---
 
 ## Normal Mode Output
 
-In normal mode, the library writes lifecycle markers, per-chain execution lines, and batch tallies to both the console and the log file. Each session names its log file based on the configured environment and stores it in the designated `log_dir`.
+In normal mode, the library logs lifecycle events, per-chain execution lines, and batch summaries. Each run writes output to a logfile located in the configured log directory.
 
 ### Normal Logfile Format
 
 ```text
-[INIT] cascade_url=... script_name=...
+[INIT]: url=... script=...
 [BATCH-START]
-e868f539ac1001062cfa029c4c5df4d0 folder: read
-[BATCH-END] succeeded=1 total=1 has_reportable_failure=false
-[EXIT-CODE]: success
+[CHAIN-START] e868.../folder read
+[RESULT]: read e868.../folder
+[CHAIN-END] e868.../folder read
+[BATCH-END] succeeded=1 total=1 has_reportable_failure=False
+[EXIT-CODE]: SUCCESS
 ```
 
 ---
 
 ## Enabling Debug Mode
 
-To turn debug mode on, pass a `debug_config` dictionary containing your debug settings to the `Cascade` constructor along with your environment variables. 
+To turn debug mode on, pass a `debug` dictionary when opening a `Cascade` session with `debug_config` parameters:
 
 ```python
 debug_config = {
-    "log_dir": "./logs",
-    "log_operations": True,
-    "log_callbacks": True,
-    "log_responses": True,
-    "show_payload_data": True,
-    "show_network_headers": False,
-    "show_error_variables": True,
-    "response_line_limit": 8,
+    "log_dir": "./logs",                # logfile plus {uuid}_request.json / {uuid}_response.json
+    "show_network_headers": False,      # also log HTTP request/response headers
 }
 
 with Cascade(environment_variables, debug=debug_config) as cascade:
     ...
 ```
 
-When debug mode is active, the logger captures granular request and response data, request payloads, and detailed error context according to the configuration keys provided.
+When debug mode is active, verbose request and response details, as well as optional network headers, are recorded alongside the standard execution flow.
 
 ---
 
@@ -48,36 +44,32 @@ When debug mode is active, the logger captures granular request and response dat
 
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `log_dir` | `str \| os.PathLike` | None | Directory where log files and per-request JSON files are stored. (Can also be set via the `log_dir` constructor parameter on `Cascade`, which takes precedence.) |
-| `log_operations` | `bool` | — | Controls whether operations are logged in detail. |
-| `log_callbacks` | `bool` | — | Controls whether callback executions are logged. |
-| `log_responses` | `bool` | — | Controls whether responses are captured in the log. |
-| `show_payload_data` | `bool` | — | Controls whether request payloads are displayed in output. |
-| `show_network_headers` | `bool` | — | Controls whether network headers are included in the log output (requires verbose mode). |
-| `show_error_variables` | `bool` | — | Controls whether error variables are surfaced during failures. |
-| `show_response_line_limit` / `response_line_limit` | `int` | `8` | Limits response lines printed in logs (`-1` dumps the full response body). |
+| `log_dir` | `str \| os.PathLike` | None | Directory where the logfile and verbose payload files are written. Can also be set via the `log_dir` constructor parameter (constructor parameter takes precedence if both are supplied). |
+| `show_network_headers` | `bool` | False | When True, logs HTTP request and response headers in verbose mode. |
 
 ---
 
 ## Debug Logfile Format
 
-The debug logfile captures detailed method invocations and URLs via `[METHOD] URL` entries, alongside per-request files written directly to the logs folder (such as `{uuid}_request.json` and `{uuid}_response.json` when verbose mode is enabled). Trivial successes or failures are skipped to avoid redundant file clutter.
+The debug logfile captures the session activity under the designated log directory alongside per-request files (`{uuid}_request.json` and `{uuid}_response.json`) written in verbose mode.
 
 ### Sample Debug Log
 
 ```text
-[INIT] cascade_url=... script_name=...
+[INIT]: url=... script=...
 [BATCH-START]
-[METHOD] GET /api/v1/read/folder/e868f539ac1001062cfa029c4c5df4d0
-e868f539ac1001062cfa029c4c5df4d0 folder: read
-[BATCH-END] succeeded=1 total=1 has_reportable_failure=false
-[EXIT-CODE]: success
+[METHOD] GET https://.../api/v1/read/folder/e868f539ac1001062cfa029c4c5df4d0
+[CHAIN-START] e868.../folder read
+[RESULT]: read e868.../folder
+[CHAIN-END] e868.../folder read
+[BATCH-END] succeeded=1 total=1 has_reportable_failure=False
+[EXIT-CODE]: SUCCESS
 ```
 
 ---
 
 ## Interpreting Errors in Debug Mode
 
-When a chain fails, the log records the pipeline line followed by an alignment block indicating the failing step index, message, file, and line number. Failures are categorized using the `FailureCategory` enumeration: `CASCADE` (when the API rejects a request with a `CascadeError`), `NETWORK` (for network-layer exceptions), `LIBRARY` (for request building, parsing, or gather exceptions), and `CALLBACK` (for exceptions raised inside user-supplied callback code). For `NETWORK` and `LIBRARY` failures, the `!ERROR:` message is explicitly prefixed with `[NETWORK]` or `[CASCADE-REST-CMS]`, whereas `CASCADE` and `CALLBACK` errors do not carry this prefix. Check the failing step's category and accompanying error variables first when diagnosing issues.
+When a chain fails, the log records the failure by writing the stopped chain's line followed by an alignment block containing the `v` marker and `!ERROR:` message. The failure category identifies where and why the chain stopped: `CASCADE` for API-rejected requests (`CascadeError`), `NETWORK` for network-layer exceptions, `LIBRARY` for parsing, request building, or non-Exception base errors, and `CALLBACK` for user-defined callback code exceptions. For `NETWORK` and `LIBRARY` failures, `[NETWORK]/[CASCADE-REST-CMS]` is prepended to the `!ERROR:` message, while `CASCADE` and `CALLBACK` errors receive no prefix. Inspect the matching `{uuid}_request.json` and `{uuid}_response.json` files in the log directory to review the exact payload and response associated with the failure.
 
-<!-- synthesized-for: 3.10.1 -->
+<!-- synthesized-for: 3.10.2 -->
