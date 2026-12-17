@@ -1,8 +1,8 @@
 # Library Maintenance
 
 Development and release workflow for `cascade-cms-rest`. This page
-summarizes [`AGENTS.md`](https://github.com/Sharkdroid/py-cascade-cms/blob/master/AGENTS.md)
-and [`PUBLISHING.md`](https://github.com/Sharkdroid/py-cascade-cms/blob/master/PUBLISHING.md)
+summarizes [`AGENTS.md`](https://github.com/SharkBytes/py-cascade-cms/blob/master/AGENTS.md)
+and [`PUBLISHING.md`](https://github.com/SharkBytes/py-cascade-cms/blob/master/PUBLISHING.md)
 in the library repository.
 
 ---
@@ -10,7 +10,7 @@ in the library repository.
 ## Environment setup
 
 ```bash
-git clone https://github.com/Sharkdroid/py-cascade-cms
+git clone https://github.com/SharkBytes/py-cascade-cms
 cd py-cascade-cms
 
 conda create -y -p ./.conda python=3.13
@@ -138,5 +138,5 @@ When Claude Code or another agent is modifying this repository:
 4. Keep backwards compatibility — deprecate instead of removing
 5. Write tests for new features in `tests/`
 
-Refer to [`AGENTS.md`](https://github.com/Sharkdroid/py-cascade-cms/blob/master/AGENTS.md)
+Refer to [`AGENTS.md`](https://github.com/SharkBytes/py-cascade-cms/blob/master/AGENTS.md)
 for the complete developer command reference.

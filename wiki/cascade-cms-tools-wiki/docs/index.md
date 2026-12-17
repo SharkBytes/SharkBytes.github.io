@@ -1,7 +1,7 @@
 # cascade-cms-tools
 
 Automation tools for
-[`cascade-cms-rest`](https://github.com/Sharkdroid/py-cascade-cms) —
+[`cascade-cms-rest`](https://github.com/SharkBytes/py-cascade-cms) —
 a typed async Python REST client for Hannon Hill Cascade CMS.
 
 The repository holds two independent tools. Both build on the **published**
@@ -31,7 +31,7 @@ export CASCADE_URL="https://your-cascade-instance.com"
 ```
 
 Then point your MCP client at the server. The
-[repository README](https://github.com/Sharkdroid/cascade-cms-tools#how-to-use)
+[repository README](https://github.com/SharkBytes/cascade-cms-tools#how-to-use)
 has the client configuration details.
 
 **Security**: the server is read-only. `user`, `group`, `role`, and `message`
@@ -45,7 +45,7 @@ assets are blocked regardless of the API key's permissions.
 Python scripts built on `cascade-cms-rest`.
 
 Download the latest `cascade-cms-tools-skill-<version>.zip` from
-[Releases](https://github.com/Sharkdroid/cascade-cms-tools/releases), unpack
+[Releases](https://github.com/SharkBytes/cascade-cms-tools/releases), unpack
 it, and copy the `cascade-script-writer/` folder into your Claude Code
 skills folder.
 
@@ -55,7 +55,7 @@ The skill provides:
 - A validator that checks generated scripts against the bundled library source
 - A session log that records the agent's reasoning and MCP interactions
 
-The [repository README](https://github.com/Sharkdroid/cascade-cms-tools#how-to-use)
+The [repository README](https://github.com/SharkBytes/cascade-cms-tools#how-to-use)
 covers install locations per client.
 
 ---
@@ -74,8 +74,8 @@ covers install locations per client.
 
 ## Further reading
 
-- **Setup**: [repository README](https://github.com/Sharkdroid/cascade-cms-tools)
+- **Setup**: [repository README](https://github.com/SharkBytes/cascade-cms-tools)
 - **MCP tools**: [MCP Server Reference](./mcp-reference.md)
 - **Skill workflow**: [Skill Overview](./skill-overview.md)
 - **Development**: [Maintenance](./maintenance.md)
-- **Library docs**: [py-cascade-cms wiki](https://sharkdroid.github.io/wiki/cascade-cms-wiki/)
+- **Library docs**: [py-cascade-cms wiki](https://sharkbytes.github.io/wiki/cascade-cms-wiki/)

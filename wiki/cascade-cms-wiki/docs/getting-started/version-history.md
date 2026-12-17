@@ -8,7 +8,7 @@ A summary of breaking API changes across major versions, for users upgrading
 from older installations.
 
 For a complete changelog including non-breaking changes and bug fixes, see
-[CHANGELOG.md](https://github.com/Sharkdroid/py-cascade-cms/blob/master/CHANGELOG.md)
+[CHANGELOG.md](https://github.com/SharkBytes/py-cascade-cms/blob/master/CHANGELOG.md)
 in the library repository.
 
 ---

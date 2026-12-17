@@ -1,7 +1,7 @@
 # Maintenance
 
 Development and release workflow for `cascade-cms-tools`. This page
-summarizes [`AGENTS.md`](https://github.com/Sharkdroid/cascade-cms-tools/blob/main/AGENTS.md)
+summarizes [`AGENTS.md`](https://github.com/SharkBytes/cascade-cms-tools/blob/master/AGENTS.md)
 in the tools repository.
 
 ---
@@ -9,7 +9,7 @@ in the tools repository.
 ## Environment setup
 
 ```bash
-git clone https://github.com/Sharkdroid/cascade-cms-tools
+git clone https://github.com/SharkBytes/cascade-cms-tools
 cd cascade-cms-tools
 
 conda create -y -p ./.conda python=3.13
@@ -117,7 +117,7 @@ Both tools depend on the **published** `cascade-cms-rest` package. They do
 not pick up local library changes. The library must be tagged and published
 to PyPI before the tools can be updated against it.
 
-See [py-cascade-cms — Library Maintenance](https://sharkdroid.github.io/wiki/cascade-cms-wiki/ai/library-maintenance/)
+See [py-cascade-cms — Library Maintenance](https://sharkbytes.github.io/wiki/cascade-cms-wiki/ai/library-maintenance/)
 for the library release workflow.
 
 ---
@@ -134,5 +134,5 @@ When Claude Code is working in this repository:
 4. Validate all templates before considering the work done
 5. Update `AGENTS.md` if the workflow changes
 
-Refer to [`AGENTS.md`](https://github.com/Sharkdroid/cascade-cms-tools/blob/main/AGENTS.md)
+Refer to [`AGENTS.md`](https://github.com/SharkBytes/cascade-cms-tools/blob/master/AGENTS.md)
 for the complete command reference.
