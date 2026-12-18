@@ -36,7 +36,7 @@ The 60-character limit is a hard requirement. Format with
 only the lines the validator still reports.
 
 For the full rules and workflow, see
-[`AGENTS.md`](https://github.com/Sharkdroid/cascade-cms-tools/blob/master/AGENTS.md)
+[`AGENTS.md`](https://github.com/SharkBytes/cascade-cms-tools/blob/master/AGENTS.md)
 and the skill's
-[`references/`](https://github.com/Sharkdroid/cascade-cms-tools/tree/master/skill/cascade-script-writer/references)
+[`references/`](https://github.com/SharkBytes/cascade-cms-tools/tree/master/skill/cascade-script-writer/references)
 folder.

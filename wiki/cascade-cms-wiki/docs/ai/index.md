@@ -21,7 +21,7 @@ Development, testing, and release workflow for `cascade-cms-rest`.
 
 ## Automation tools
 
-The [cascade-cms-tools](https://github.com/Sharkdroid/cascade-cms-tools)
+The [cascade-cms-tools](https://github.com/SharkBytes/cascade-cms-tools)
 repository provides two tools built on top of this library:
 
 - **MCP Server** (`cascade-cms-rest-mcp`) — read-only Cascade CMS access
@@ -30,4 +30,4 @@ repository provides two tools built on top of this library:
   validation for this library in Claude Code
 
 Full documentation for both tools is in the
-**[cascade-cms-tools wiki](https://sharkdroid.github.io/wiki/cascade-cms-tools-wiki/)**.
+**[cascade-cms-tools wiki](https://sharkbytes.github.io/wiki/cascade-cms-tools-wiki/)**.

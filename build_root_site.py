@@ -11,6 +11,8 @@ Each Markdown file may start with simple front matter:
     description: One sentence for search results and link previews.
     layout: home            # optional; "home" renders the hero
     cascade: line | line    # home only; the stepped lines under the name
+    photo: /images/x.jpg    # home only; a square portrait shown as a circle
+    photo_alt: Description  # home only; alt text for the portrait
     ---
 
 Without front matter, the title comes from the page's first heading.
@@ -25,7 +27,7 @@ import markdown
 
 ROOT = Path(__file__).parent
 OUTPUT = ROOT / "combined-site"
-SITE_URL = "https://sharkdroid.github.io"
+SITE_URL = "https://sharkbytes.github.io"
 SITE_NAME = "Keith Shark"
 DEFAULT_DESCRIPTION = (
     "Projects and build journals from Keith Shark's Cascade CMS internship "
@@ -36,7 +38,7 @@ NAV = [
     ("Projects", "/#projects"),
     ("Docs", "/wiki/"),
     ("AI transcripts", "/ai-usage/"),
-    ("GitHub", "https://github.com/Sharkdroid"),
+    ("GitHub", "https://github.com/SharkBytes"),
 ]
 
 STYLE = """
@@ -136,6 +138,31 @@ th { font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: v
 }
 .cascade li:last-child { color: var(--ink); font-weight: 600; }
 .cascade li + li { margin-top: 0; }
+/* Home portrait: a plain circle beside the name; above it on narrow screens */
+.hero.has-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name photo" "cascade photo";
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.hero.has-photo h1 { grid-area: name; }
+.hero.has-photo .cascade { grid-area: cascade; }
+.portrait {
+  grid-area: photo;
+  display: block;
+  width: clamp(11rem, 22vw, 15rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0;
+  margin-top: 0.5rem;
+}
+@media (max-width: 640px) {
+  .hero.has-photo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "name" "cascade"; }
+  .portrait { width: 8.5rem; margin: 0 0 1.5rem; }
+}
 .lead { font-size: clamp(1.15rem, 2.2vw, 1.3rem); line-height: 1.6; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -185,7 +212,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{site_name}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{head_extra}
 <link rel="icon" type="image/gif" sizes="16x16" href="/fav16x16.gif">
 <link rel="icon" type="image/gif" sizes="32x32" href="/fav32x32.gif">
 <link rel="icon" type="image/gif" sizes="48x48" href="/fav48x48.gif">
@@ -204,7 +231,7 @@ TEMPLATE = """<!doctype html>
 {body}
 </main>
 <footer>
-  <p>Built from Markdown in <a href="https://github.com/Sharkdroid/Sharkdroid.github.io">Sharkdroid.github.io</a>.</p>
+  <p>Built from Markdown in <a href="https://github.com/SharkBytes/SharkBytes.github.io">SharkBytes.github.io</a>.</p>
 </footer>
 </body>
 </html>
@@ -250,6 +277,7 @@ def toc_html(tokens: list) -> str:
 def render(md_path: Path, out_path: Path, url_path: str, fallback_title: str, kind: str = "page") -> None:
     meta, text = split_front_matter(md_path.read_text(encoding="utf-8"))
     layout = meta.get("layout", kind)
+    head_extra = ""
 
     heading_match = FIRST_H1.search(text)
     heading = heading_match.group(1) if heading_match else None
@@ -266,9 +294,17 @@ def render(md_path: Path, out_path: Path, url_path: str, fallback_title: str, ki
         cascade = "".join(f'<li style="--step:{i}">{html.escape(s)}</li>' for i, s in enumerate(steps))
         # The first paragraph after the hero is the intro; give it lead styling.
         body = body.replace("<p>", '<p class="lead">', 1)
-        hero = f'<section class="hero" aria-labelledby="name"><h1 id="name">{html.escape(heading or title)}</h1>'
+        photo = meta.get("photo", "")
+        hero_class = "hero has-photo" if photo else "hero"
+        hero = f'<section class="{hero_class}" aria-labelledby="name"><h1 id="name">{html.escape(heading or title)}</h1>'
         if cascade:
             hero += f'<ul class="cascade" aria-label="About">{cascade}</ul>'
+        if photo:
+            small = photo.replace("-640.", "-320.")
+            srcset = f' srcset="{html.escape(small)} 320w, {html.escape(photo)} 640w" sizes="(max-width: 640px) 8.5rem, 15rem"' if small != photo else ""
+            hero += (f'<img class="portrait" src="{html.escape(photo)}"{srcset} width="640" height="640"'
+                     f' alt="{html.escape(meta.get("photo_alt", ""))}" fetchpriority="high">')
+            head_extra = f'\n<meta property="og:image" content="{html.escape(SITE_URL + photo)}">'
         hero += "</section>"
         body = f'{hero}<div class="prose">{body}</div>'
     elif layout == "journal":
@@ -293,6 +329,7 @@ def render(md_path: Path, out_path: Path, url_path: str, fallback_title: str, ki
             layout=html.escape(layout),
             nav=nav_html(current),
             body=body,
+            head_extra=head_extra,
         ),
         encoding="utf-8",
     )
@@ -314,3 +351,5 @@ if __name__ == "__main__":
     render_journals()
     for icon in ROOT.glob("fav*.gif"):
         shutil.copy(icon, OUTPUT / icon.name)
+    if (ROOT / "images").is_dir():
+        shutil.copytree(ROOT / "images", OUTPUT / "images", dirs_exist_ok=True)

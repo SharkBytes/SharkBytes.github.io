@@ -8,7 +8,7 @@ Notable changes to `cascade-cms-rest-mcp` and `cascade-script-writer`.
 Both tools share a version tag.
 
 For the complete changelog, see
-[Releases](https://github.com/Sharkdroid/cascade-cms-tools/releases).
+[Releases](https://github.com/SharkBytes/cascade-cms-tools/releases).
 
 ---
 
